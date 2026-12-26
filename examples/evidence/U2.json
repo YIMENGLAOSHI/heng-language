@@ -1,0 +1,107 @@
+{
+  "unit": "U2",
+  "statement": "figpipe 从 U1 数据层生成 TOE 四图可复现包；receipt 实测值与 U1 输出逐字一致（跨单元哈希边）",
+  "status": "VERIFIED",
+  "timestamp": "2026-12-26T07:25:01.851349+00:00",
+  "inputs": [
+    {
+      "file": "state/spec.json",
+      "sha256": "57456a67c7ccc81608c521a8ec136e07b67a43a41328434221b09831eb32e69a"
+    },
+    {
+      "file": "D:/figpipe/figpipe.py",
+      "sha256": "fa46878d4216a517757cb346b1fd7cc263411deaf8d5ff51b23f9a39caf8efd9"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "state/figout/fig1_registry_anatomy.receipt.json",
+      "sha256": "01e04b24a0a3f3a90e570b8f7c1401bdbe7613cc83962645ee6af7bb2cc06540"
+    },
+    {
+      "file": "state/figout/fig1b_reduction_methods.receipt.json",
+      "sha256": "091c511dc8e160c669b3a2cfd8574d8a6f58069debf35fa4b73e230432b689a6"
+    },
+    {
+      "file": "state/figout/fig2_reduction_trajectory.receipt.json",
+      "sha256": "1e7dbd91abce81ab06fca37e0aabdd8dcdde8eaaf0e76efc8a7af82938e3121f"
+    },
+    {
+      "file": "state/figout/fig3_five_class_taxonomy.receipt.json",
+      "sha256": "b1a56c4b179969eeb84233a13896341cb7b32a085d005d16cae8ca892fc3bcd2"
+    },
+    {
+      "file": "state/figout/fig4_proof_rate_calibers.receipt.json",
+      "sha256": "82aa9f3e30b453806bb21802bf6ec239317560e54b57d3c6ff619865b6fdc36f"
+    },
+    {
+      "file": "state/figout/index.json",
+      "sha256": "d5800a8345b7a4d289eb59c759dfeae422ebcb0061f9ad1be10a8ad95e5e42ee"
+    }
+  ],
+  "exit_code": 0,
+  "asserts": [
+    {
+      "check": "upstream U1:state/registry.json == local state/registry.json",
+      "pass": true,
+      "measured": "0894b66de3bccb55"
+    },
+    {
+      "check": "state/figout/fig1_registry_anatomy.receipt.json:measured sum == 448",
+      "pass": true,
+      "measured": "448"
+    },
+    {
+      "check": "state/figout/fig1_registry_anatomy.receipt.json:measured|primitive == 250",
+      "pass": true,
+      "measured": "250"
+    },
+    {
+      "check": "state/figout/fig1b_reduction_methods.receipt.json:measured sum == 198",
+      "pass": true,
+      "measured": "198"
+    },
+    {
+      "check": "state/figout/fig2_reduction_trajectory.receipt.json:measured|worktree == 253",
+      "pass": true,
+      "measured": "253"
+    },
+    {
+      "check": "state/figout/fig3_five_class_taxonomy.receipt.json:measured sum == 196",
+      "pass": true,
+      "measured": "196"
+    },
+    {
+      "check": "state/figout/fig3_five_class_taxonomy.receipt.json:measured|(2) P-to-P == 90",
+      "pass": true,
+      "measured": "90"
+    },
+    {
+      "check": "state/figout/fig4_proof_rate_calibers.receipt.json:measured|honest 3.91% == 3.91",
+      "pass": true,
+      "measured": "3.91"
+    },
+    {
+      "check": "state/figout/index.json:all_gates_pass == True",
+      "pass": true,
+      "measured": "True"
+    }
+  ],
+  "blocked_by": null,
+  "depends_on": [
+    "U1"
+  ],
+  "upstream_record_sha256": {
+    "U1": "53d681cf9fa3416713126c238db17b34090dd0ab9cb87b1570fa20ad24211b8f"
+  },
+  "evidence": {
+    "method": "deterministic_rebuild",
+    "source": "this_machine",
+    "ceiling": "machine_checked"
+  },
+  "environment": {
+    "python": "3.12.12",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "record_sha256": "ecd71aae6f77ddc81484058778e229e3ef554aa446e588ddd11ed5ffd995093a"
+}

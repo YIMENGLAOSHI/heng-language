@@ -1,0 +1,88 @@
+{
+  "unit": "U1",
+  "statement": "TOE-SYLVA framework/axiom_registry.json 提取四分类账：448 = 250/142/42/14，可约 198；演化链与口径表同源提取",
+  "status": "VERIFIED",
+  "timestamp": "2026-12-26T07:24:58.736478+00:00",
+  "inputs": [
+    {
+      "file": "C:\\Users\\qiaoh\\WorkBuddy\\Claw\\repos\\_tmp_toe\\framework\\axiom_registry.json",
+      "sha256": "88314f01273c7a6462602500cbcf7eb25b2e2d1a4834d0c693504ac4db7bb963"
+    },
+    {
+      "file": "C:\\Users\\qiaoh\\WorkBuddy\\Claw\\repos\\_tmp_toe\\framework\\p0_reconciliation_report.md",
+      "sha256": "14e447035dc36f899ca4941bd98d17212cc3bd995949a0f64b98f02a6c04944d"
+    },
+    {
+      "file": "C:\\Users\\qiaoh\\WorkBuddy\\Claw\\repos\\_tmp_toe\\framework\\proof_rate.json",
+      "sha256": "b258e96a9e1a41242d94bf2047d1889cb06a2ea9aa77bf68a82d0fd38eca7222"
+    },
+    {
+      "file": "C:\\Users\\qiaoh\\WorkBuddy\\Claw\\repos\\_tmp_toe\\framework\\proof_rate_dashboard.md",
+      "sha256": "bdaf2ef8b26c1ec27da9aac8acfa5af2aeddcd432216193f0fd5c41bd37b88d1"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "state/registry.json",
+      "sha256": "0894b66de3bccb55c30853b557313611a005a15ad13031264075baf18f2ab323"
+    },
+    {
+      "file": "state/fiveclass.json",
+      "sha256": "1f8ea431939c85b204fd3e550fbd9ac33f9d51b25d24f3d93747ef356358b655"
+    },
+    {
+      "file": "state/evolution.json",
+      "sha256": "5e1a1d847afcdb26af10220041c64f5b71bcc9065eab047acab7b1983a4c9a3f"
+    },
+    {
+      "file": "state/proofrates.json",
+      "sha256": "6b98707886cde1884641c0e1f9e415c6b90369f622375a43c2b81b4b3cbd9b38"
+    }
+  ],
+  "exit_code": 0,
+  "asserts": [
+    {
+      "check": "state/registry.json:by_category sum == 448",
+      "pass": true,
+      "measured": "448"
+    },
+    {
+      "check": "state/registry.json:by_category|primitive == 250",
+      "pass": true,
+      "measured": "250"
+    },
+    {
+      "check": "state/registry.json:reducible_by_method sum == 198",
+      "pass": true,
+      "measured": "198"
+    },
+    {
+      "check": "state/fiveclass.json: sum == 196",
+      "pass": true,
+      "measured": "196"
+    },
+    {
+      "check": "state/evolution.json:worktree == 253",
+      "pass": true,
+      "measured": "253"
+    },
+    {
+      "check": "state/proofrates.json:honest 3.91% == 3.91",
+      "pass": true,
+      "measured": "3.91"
+    }
+  ],
+  "blocked_by": null,
+  "depends_on": [],
+  "upstream_record_sha256": {},
+  "evidence": {
+    "method": "local_recompute",
+    "source": "this_machine",
+    "ceiling": "machine_checked"
+  },
+  "environment": {
+    "python": "3.12.12",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "record_sha256": "53d681cf9fa3416713126c238db17b34090dd0ab9cb87b1570fa20ad24211b8f"
+}

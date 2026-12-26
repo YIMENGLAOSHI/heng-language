@@ -1,0 +1,15 @@
+{
+  "chain": "TOE-SYLVA registry -> figpipe figures -> Zenodo 25646318",
+  "unit_statuses": {
+    "U1": "VERIFIED",
+    "U2": "VERIFIED",
+    "U3": "VERIFIED"
+  },
+  "chain_fingerprint": "3da613d28fc227533f635507351d48c8fa142051a17c70a3b03a0dc2a5a88859",
+  "verdict": "VERIFIED",
+  "edges_machine_checked": {
+    "U1->U2": "upstream_is_input hash equality",
+    "U2->U3": "bundle zip md5 == published record checksum",
+    "all->chain": "record_sha256 fold"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "unit": "U3",
+  "statement": "Zenodo 已发布记录 25646318 的 bundle 校验和 == 本地打包件（发布产物未漂移）；Zenodo 不可达则如实 DATA-MISSING",
+  "status": "VERIFIED",
+  "timestamp": "2026-12-26T07:25:03.789299+00:00",
+  "inputs": [
+    {
+      "file": "../_zenodo_bundle.zip",
+      "sha256": "202473035f41a4755e90f97d160eb38141a52dce5575864b0be80d19eb4107eb"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "evidence/zenodo_record.json",
+      "sha256": "a99c0edbe24745f4f4c98d774e1c50835c2358ee796ae9ef76ed3359c21dc266"
+    }
+  ],
+  "exit_code": 0,
+  "asserts": [
+    {
+      "check": "md5(../_zenodo_bundle.zip) == d1702d7caf99058737eb0160baa3c1b3",
+      "pass": true,
+      "measured": "d1702d7caf99058737eb0160baa3c1b3"
+    },
+    {
+      "check": "evidence/zenodo_record.json:files|0|checksum == md5:d1702d7caf99058737eb0160baa3c1b3",
+      "pass": true,
+      "measured": "md5:d1702d7caf99058737eb0160baa3c1b3"
+    },
+    {
+      "check": "evidence/zenodo_record.json:files|0|filesize == 110675277",
+      "pass": true,
+      "measured": "110675277"
+    },
+    {
+      "check": "evidence/zenodo_record.json:doi == 10.5281/zenodo.25646318",
+      "pass": true,
+      "measured": "10.5281/zenodo.25646318"
+    }
+  ],
+  "blocked_by": null,
+  "depends_on": [
+    "U2"
+  ],
+  "upstream_record_sha256": {
+    "U2": "ecd71aae6f77ddc81484058778e229e3ef554aa446e588ddd11ed5ffd995093a"
+  },
+  "evidence": {
+    "method": "external_anchor_check",
+    "source": "zenodo_api",
+    "ceiling": "machine_checked"
+  },
+  "environment": {
+    "python": "3.12.12",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "record_sha256": "3a1139e023ee0e3a5b913f73e758aef367364ad9508270ce47462d88b2016eac"
+}

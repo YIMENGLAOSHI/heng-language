@@ -1,0 +1,14 @@
+{
+ "ok": true,
+ "id": 25646318,
+ "state": "published",
+ "submitted": true,
+ "doi": "10.5281/zenodo.25646318",
+ "files": [
+  {
+   "filename": "trusted-delivery-bundle-2026-12-25.zip",
+   "filesize": 110675277,
+   "checksum": "md5:d1702d7caf99058737eb0160baa3c1b3"
+  }
+ ]
+}

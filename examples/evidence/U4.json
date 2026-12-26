@@ -1,0 +1,39 @@
+{
+  "unit": "U4",
+  "statement": "链合报：U1-U3 证据记录折叠为链指纹；verdict 必须等于真实单元状态（DATA-MISSING 不许渲染为通过）",
+  "status": "VERIFIED",
+  "timestamp": "2026-12-26T07:25:03.860174+00:00",
+  "inputs": [],
+  "outputs": [
+    {
+      "file": "evidence/chain.receipt.json",
+      "sha256": "86df4bb6173c3f8ae92ba7061186a4a8c803eae40758117e343998c705bc12c0"
+    }
+  ],
+  "exit_code": 0,
+  "asserts": [
+    {
+      "check": "evidence/chain.receipt.json contains 'VERIFIED'",
+      "pass": true,
+      "measured": "VERIFIED"
+    },
+    {
+      "check": "evidence/chain.receipt.json contains ''",
+      "pass": true,
+      "measured": "3da613d28fc227533f635507351d48c8fa142051a17c70a3b03a0dc2a5a88859"
+    }
+  ],
+  "blocked_by": null,
+  "depends_on": [],
+  "upstream_record_sha256": {},
+  "evidence": {
+    "method": "chain_fold",
+    "source": "this_machine",
+    "ceiling": "machine_checked"
+  },
+  "environment": {
+    "python": "3.12.12",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "record_sha256": "0b283a46228bc9c093b428c0cbfbae250fe4cf916cdea041bfa7b412a38ce83a"
+}

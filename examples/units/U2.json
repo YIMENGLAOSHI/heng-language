@@ -1,0 +1,88 @@
+{
+  "unit": "U2",
+  "statement": "figpipe 从 U1 数据层生成 TOE 四图可复现包；receipt 实测值与 U1 输出逐字一致（跨单元哈希边）",
+  "depends_on": [
+    "U1"
+  ],
+  "verify": {
+    "command": [
+      "C:\\Users\\qiaoh\\.qwenworkcn\\bin\\python\\python.exe",
+      "D:/figpipe/figpipe.py",
+      "--spec",
+      "state/spec.json",
+      "--out",
+      "state/figout"
+    ],
+    "expect_exit": 0,
+    "timeout": 600,
+    "inputs": [
+      {
+        "file": "state/spec.json"
+      },
+      {
+        "file": "D:/figpipe/figpipe.py"
+      }
+    ],
+    "outputs": [
+      "state/figout/fig1_registry_anatomy.receipt.json",
+      "state/figout/fig1b_reduction_methods.receipt.json",
+      "state/figout/fig2_reduction_trajectory.receipt.json",
+      "state/figout/fig3_five_class_taxonomy.receipt.json",
+      "state/figout/fig4_proof_rate_calibers.receipt.json",
+      "state/figout/index.json"
+    ],
+    "assert": [
+      {
+        "upstream_is_input": true,
+        "upstream": "U1",
+        "output": "state/registry.json",
+        "is_input": "state/registry.json"
+      },
+      {
+        "file": "state/figout/fig1_registry_anatomy.receipt.json",
+        "json_at": "measured",
+        "sum_equals": 448
+      },
+      {
+        "file": "state/figout/fig1_registry_anatomy.receipt.json",
+        "json_at": "measured|primitive",
+        "equals": 250
+      },
+      {
+        "file": "state/figout/fig1b_reduction_methods.receipt.json",
+        "json_at": "measured",
+        "sum_equals": 198
+      },
+      {
+        "file": "state/figout/fig2_reduction_trajectory.receipt.json",
+        "json_at": "measured|worktree",
+        "equals": 253
+      },
+      {
+        "file": "state/figout/fig3_five_class_taxonomy.receipt.json",
+        "json_at": "measured",
+        "sum_equals": 196
+      },
+      {
+        "file": "state/figout/fig3_five_class_taxonomy.receipt.json",
+        "json_at": "measured|(2) P-to-P",
+        "equals": 90
+      },
+      {
+        "file": "state/figout/fig4_proof_rate_calibers.receipt.json",
+        "json_at": "measured|honest 3.91%",
+        "equals": 3.91
+      },
+      {
+        "file": "state/figout/index.json",
+        "json_at": "all_gates_pass",
+        "equals": true
+      }
+    ]
+  },
+  "evidence": {
+    "method": "deterministic_rebuild",
+    "source": "this_machine",
+    "ceiling": "machine_checked"
+  }
+}

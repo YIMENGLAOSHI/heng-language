@@ -1,0 +1,50 @@
+{
+  "unit": "U3",
+  "statement": "Zenodo 已发布记录 25646318 的 bundle 校验和 == 本地打包件（发布产物未漂移）；Zenodo 不可达则如实 DATA-MISSING",
+  "depends_on": [
+    "U2"
+  ],
+  "verify": {
+    "command": [
+      "C:\\Users\\qiaoh\\.qwenworkcn\\bin\\python\\python.exe",
+      "scripts/fetch_record.py"
+    ],
+    "expect_exit": 0,
+    "timeout": 400,
+    "inputs": [
+      {
+        "file": "../_zenodo_bundle.zip",
+        "sha256": "202473035f41a4755e90f97d160eb38141a52dce5575864b0be80d19eb4107eb"
+      }
+    ],
+    "outputs": [
+      "evidence/zenodo_record.json"
+    ],
+    "assert": [
+      {
+        "md5_file": "../_zenodo_bundle.zip",
+        "equals": "d1702d7caf99058737eb0160baa3c1b3"
+      },
+      {
+        "file": "evidence/zenodo_record.json",
+        "json_at": "files|0|checksum",
+        "equals": "md5:d1702d7caf99058737eb0160baa3c1b3"
+      },
+      {
+        "file": "evidence/zenodo_record.json",
+        "json_at": "files|0|filesize",
+        "equals": 110675277
+      },
+      {
+        "file": "evidence/zenodo_record.json",
+        "json_at": "doi",
+        "equals": "10.5281/zenodo.25646318"
+      }
+    ]
+  },
+  "evidence": {
+    "method": "external_anchor_check",
+    "source": "zenodo_api",
+    "ceiling": "machine_checked"
+  }
+}

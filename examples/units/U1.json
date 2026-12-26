@@ -1,0 +1,74 @@
+{
+  "unit": "U1",
+  "statement": "TOE-SYLVA framework/axiom_registry.json 提取四分类账：448 = 250/142/42/14，可约 198；演化链与口径表同源提取",
+  "depends_on": [],
+  "verify": {
+    "command": [
+      "C:\\Users\\qiaoh\\.qwenworkcn\\bin\\python\\python.exe",
+      "scripts/extract.py"
+    ],
+    "expect_exit": 0,
+    "timeout": 300,
+    "inputs": [
+      {
+        "file": "C:\\Users\\qiaoh\\WorkBuddy\\Claw\\repos\\_tmp_toe\\framework\\axiom_registry.json",
+        "sha256": "88314f01273c7a6462602500cbcf7eb25b2e2d1a4834d0c693504ac4db7bb963"
+      },
+      {
+        "file": "C:\\Users\\qiaoh\\WorkBuddy\\Claw\\repos\\_tmp_toe\\framework\\p0_reconciliation_report.md",
+        "sha256": "14e447035dc36f899ca4941bd98d17212cc3bd995949a0f64b98f02a6c04944d"
+      },
+      {
+        "file": "C:\\Users\\qiaoh\\WorkBuddy\\Claw\\repos\\_tmp_toe\\framework\\proof_rate.json",
+        "sha256": "b258e96a9e1a41242d94bf2047d1889cb06a2ea9aa77bf68a82d0fd38eca7222"
+      },
+      {
+        "file": "C:\\Users\\qiaoh\\WorkBuddy\\Claw\\repos\\_tmp_toe\\framework\\proof_rate_dashboard.md",
+        "sha256": "bdaf2ef8b26c1ec27da9aac8acfa5af2aeddcd432216193f0fd5c41bd37b88d1"
+      }
+    ],
+    "outputs": [
+      "state/registry.json",
+      "state/fiveclass.json",
+      "state/evolution.json",
+      "state/proofrates.json"
+    ],
+    "assert": [
+      {
+        "file": "state/registry.json",
+        "json_at": "by_category",
+        "sum_equals": 448
+      },
+      {
+        "file": "state/registry.json",
+        "json_at": "by_category|primitive",
+        "equals": 250
+      },
+      {
+        "file": "state/registry.json",
+        "json_at": "reducible_by_method",
+        "sum_equals": 198
+      },
+      {
+        "file": "state/fiveclass.json",
+        "json_at": "",
+        "sum_equals": 196
+      },
+      {
+        "file": "state/evolution.json",
+        "json_at": "worktree",
+        "equals": 253
+      },
+      {
+        "file": "state/proofrates.json",
+        "json_at": "honest 3.91%",
+        "equals": 3.91
+      }
+    ]
+  },
+  "evidence": {
+    "method": "local_recompute",
+    "source": "this_machine",
+    "ceiling": "machine_checked"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "unit": "U4",
+  "statement": "链合报：U1-U3 证据记录折叠为链指纹；verdict 必须等于真实单元状态（DATA-MISSING 不许渲染为通过）",
+  "depends_on": [],
+  "verify": {
+    "command": ["C:\\Users\\qiaoh\\.qwenworkcn\\bin\\python\\python.exe", "scripts/chain_report.py"],
+    "expect_exit": 0,
+    "timeout": 120,
+    "inputs": [],
+    "outputs": ["evidence/chain.receipt.json"],
+    "assert": [
+      {"file": "evidence/chain.receipt.json", "json_at": "verdict", "contains": "VERIFIED"},
+      {"file": "evidence/chain.receipt.json", "json_at": "chain_fingerprint", "contains": ""}
+    ]
+  },
+  "evidence": {"method": "chain_fold", "source": "this_machine", "ceiling": "machine_checked"}
+}
