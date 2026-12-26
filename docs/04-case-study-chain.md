@@ -30,6 +30,20 @@ U4  链合报
 | U3 | VERIFIED | 4/4 | （见 examples/evidence/U3.json） |
 | U4 | VERIFIED | verdict=VERIFIED | 链指纹 `3da613d28fc227533f635507351d48c8fa142051a17c70a3b03a0dc2a5a88859` |
 
+### v1.1 重折（env-free core_fp，2026-12-26）
+
+链1 = `d71562ec476d532e4df5a3dbe8ac72db`（两次独立折叠逐字一致——确定性验收通过）；
+链2 = `a7ceae3777b358e4a7fbf1576360ebc4`。
+
+### 冲突单分级回归用例（examples/units/T1·T2.json）
+
+- **T1 soft**：断言全过 + 声明 NORMALIZATION-OUTSIDE-SUBSET →
+  `VERIFIED-with-debt`，debt.jsonl 落账并绑定 core_fp；
+- **T2 hard**：断言全过 + 声明 TYPE-MISMATCH → `REFUTED`（一票否决）；
+- **实现期现场抓获**：分级首版 `run_unit` 返回旧状态（记录 REFUTED、返回
+  VERIFIED）——"通过的文本在说谎"在元层复演，被 T2 当场打回并固化为回归
+  用例（返回值一律以落盘记录为准）。
+
 ## 3. 这个案例证明了什么
 
 1. **包壳可行**：三个异构系统（git 仓 / Python 工具 / 发布平台）零重写接入，
