@@ -1,0 +1,5 @@
+# determinism: blobs are LF; checkout must not rewrite (per evidence-schema 61411f54 lesson)
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.zip binary
