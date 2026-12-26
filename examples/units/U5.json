@@ -1,0 +1,23 @@
+{
+  "unit": "U5",
+  "statement": "VEA 深算全量对账新鲜重跑（清 resume state，非缓存通过）：217/217 assays，官方 Spearman 表 vs 原始 CSV 独立重算 max|Δ|<1e-3、零条超 5e-3",
+  "depends_on": [],
+  "verify": {
+    "command": ["C:\\Users\\qiaoh\\.qwenworkcn\\bin\\python\\python.exe", "scripts/run_vea_reconcile.py"],
+    "expect_exit": 0,
+    "timeout": 1800,
+    "inputs": [
+      {"file": "D:\\Synthesis\\vea\\zero_shot_scores.zip", "sha256": "3fd7cdb5e78f1d43cabfabfeb6578c252b63af23ba2ab44db0094dc3a42de36d"},
+      {"file": "D:\\_vea_data\\DMS_substitutions_Spearman_DMS_level.csv"}
+    ],
+    "outputs": ["D:\\Synthesis\\vea\\vea_reconcile_all_results.json"],
+    "assert": [
+      {"file": "D:\\Synthesis\\vea\\vea_reconcile_all_results.json", "json_at": "assays_done", "equals": 217},
+      {"file": "D:\\Synthesis\\vea\\vea_reconcile_all_results.json", "json_at": "pairs", "equals": 13888},
+      {"file": "D:\\Synthesis\\vea\\vea_reconcile_all_results.json", "json_at": "max_abs_diff", "lt": 0.001},
+      {"file": "D:\\Synthesis\\vea\\vea_reconcile_all_results.json", "json_at": "frac_lt_1e-3", "equals": 1.0},
+      {"file": "D:\\Synthesis\\vea\\vea_reconcile_all_results.json", "json_at": "worst_gt_5e-3", "length_equals": 0}
+    ]
+  },
+  "evidence": {"method": "numerically_reproduced", "source": "independent_code_review", "ceiling": "numerically_reproduced"}
+}

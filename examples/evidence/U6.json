@@ -1,0 +1,48 @@
+{
+  "unit": "U6",
+  "statement": "Zenodo 已发布 VEA 记录 24942211 活取对账：artifacts zip checksum/size == 发布时登记值（发布产物未漂移）",
+  "status": "VERIFIED",
+  "timestamp": "2026-12-26T07:36:57.451125+00:00",
+  "inputs": [],
+  "outputs": [
+    {
+      "file": "evidence/zenodo_vea_record.json",
+      "sha256": "fa230706325c7da1b69e9bea45b9537052b93b8e8862206a3f273dcf3bdc4cb6"
+    }
+  ],
+  "exit_code": 0,
+  "asserts": [
+    {
+      "check": "evidence/zenodo_vea_record.json:files|0|checksum == md5:e113672c1225dc7512f508edae578834",
+      "pass": true,
+      "measured": "md5:e113672c1225dc7512f508edae578834"
+    },
+    {
+      "check": "evidence/zenodo_vea_record.json:files|0|filesize == 358750",
+      "pass": true,
+      "measured": "358750"
+    },
+    {
+      "check": "evidence/zenodo_vea_record.json:doi == 10.5281/zenodo.24942211",
+      "pass": true,
+      "measured": "10.5281/zenodo.24942211"
+    }
+  ],
+  "blocked_by": null,
+  "depends_on": [
+    "U5"
+  ],
+  "upstream_record_sha256": {
+    "U5": "c44a256946991090553cd7c559b996f2f2a3f70eabe08cbbc52803d5bd96dc2f"
+  },
+  "evidence": {
+    "method": "external_anchor_check",
+    "source": "zenodo_api",
+    "ceiling": "machine_checked"
+  },
+  "environment": {
+    "python": "3.12.12",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "record_sha256": "7ffb4e01fe88b9c1707e6c0866ab29723f31aca91c4f7c6bb464bd1dca8d2178"
+}

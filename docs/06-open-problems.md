@@ -50,9 +50,11 @@ coverage 分数（attack 覆盖率、样本量），序不变、比较时可细�
 
 ## 6. 已排期的下一步（按信息量排序）
 
-1. **试点一 Cauchy 双端核验**（需本机 Agda 装成 → heng-seed NOT_VERIFIED 转实测）；
-2. VEA 217-assay 对账包壳为单元挂链（复用今天 reconcile 结果，成本最低、
-   直接检验"仓外结论可被链反向核验"的规模化）；
+1. ~~**试点一 Cauchy 双端核验**~~ **已完成**（2026-12-26 复核：`heng` 仓
+   cauchy_const/cauchy_suc 双内核 VERIFIED，selftest 11/11，Agda 2.9.0 真检；
+   另完成缺席诚实性实验——见 04c）；
+2. ~~VEA 217-assay 对账包壳入链~~ **已完成**（2026-12-26：U5 新鲜重跑 5/5、
+   U6 发布记录活取对账 3/3，链2指纹 `e8a28494fdd6e3a72c1d2188fe7a57ed`）；
 3. score-ir 训练回执入链（Kaggle v7 出结果后，ckpt 哈希 + val_loss 曲线
    成为链上断言）；
 4. env-free 指纹核（record 拆 timestamp 出核，跨机器链指纹可复现）；

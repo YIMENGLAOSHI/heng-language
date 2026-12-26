@@ -1,0 +1,14 @@
+{
+  "chain": "VEA raw scores (217 CSV) -> independent reconcile -> Zenodo 24942211",
+  "unit_statuses": {
+    "U5": "VERIFIED",
+    "U6": "VERIFIED"
+  },
+  "chain_fingerprint": "e8a28494fdd6e3a72c1d2188fe7a57ed0ce28dbd36f04968497b607aa3f9ece5",
+  "verdict": "VERIFIED",
+  "edges_machine_checked": {
+    "raw->reconcile": "scores zip sha256 pinned as unit input",
+    "reconcile->published": "published record checksum == registered value",
+    "fresh-run": "resume state deleted before U5 (no cached pass)"
+  }
+}

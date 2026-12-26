@@ -21,7 +21,7 @@
 | `docs/01-what-it-is.md` | 定性分析：为什么"账号即语言"是字面为真 |
 | `docs/02-formal-semantics.md` | 判定形式、证据格代数、四值操作语义、链指纹、单调性定理 |
 | `docs/03-grammar.md` | research-unit/v1 语法（EBNF）+ 断言 DSL + 退出码约定 |
-| `docs/04-case-study-chain.md` | **已验证案例**：registry → figpipe → Zenodo 全链复跑（指纹 `3da613d2…`） |
+| `docs/04-case-study-chain.md` | **已验证案例 ×2**：registry→figpipe→Zenodo（`3da613d2…`）+ VEA 深算→发布记录（`e8a28494…`）；含 Agda 双内核复核与缺席诚实性实验 |
 | `docs/05-lineage.md` | 谱系对照：Why3 / LIO / Nix / CEGIS / PROV / 预注册——哪些是重组，哪些无先例 |
 | `docs/06-open-problems.md` | 开放问题与停止条款（薄壳陷阱、相关性失效、吞吐瓶颈） |
 | `examples/` | 可运行：单元运行器 + 4 单元链定义（`python heng_chain.py run units/*.json`） |

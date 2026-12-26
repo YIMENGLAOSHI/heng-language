@@ -1,0 +1,18 @@
+{
+  "unit": "U6",
+  "statement": "Zenodo 已发布 VEA 记录 24942211 活取对账：artifacts zip checksum/size == 发布时登记值（发布产物未漂移）",
+  "depends_on": ["U5"],
+  "verify": {
+    "command": ["C:\\Users\\qiaoh\\.qwenworkcn\\bin\\python\\python.exe", "scripts/fetch_vea_record.py"],
+    "expect_exit": 0,
+    "timeout": 400,
+    "inputs": [],
+    "outputs": ["evidence/zenodo_vea_record.json"],
+    "assert": [
+      {"file": "evidence/zenodo_vea_record.json", "json_at": "files|0|checksum", "equals": "md5:e113672c1225dc7512f508edae578834"},
+      {"file": "evidence/zenodo_vea_record.json", "json_at": "files|0|filesize", "equals": 358750},
+      {"file": "evidence/zenodo_vea_record.json", "json_at": "doi", "equals": "10.5281/zenodo.24942211"}
+    ]
+  },
+  "evidence": {"method": "external_anchor_check", "source": "zenodo_api", "ceiling": "machine_checked"}
+}

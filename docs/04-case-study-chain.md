@@ -54,6 +54,33 @@ python heng_chain.py run units/U1.json units/U2.json units/U3.json units/U4.json
 U3 需要 Zenodo 可达。链指纹在环境等价时逐字复现（record 含 timestamp 字段，
 跨环境比对应折叠 status/asserts/outputs——v1.1 计划拆出 env-free 指纹核）。
 
+## 4b. 第二条链：VEA 深算 → 发布记录（同日，VERIFIED）
+
+```
+U5  vea_reconcile_all 新鲜重跑（先删 resume state —— 非缓存通过）
+     输入锚：zero_shot_scores.zip sha256 3fd7cdb5… + 官方 Spearman 表
+     断言 5/5：assays_done=217, pairs=13888, max|Δ|=0.0005<1e-3,
+              frac_lt_1e-3=1.0, worst_gt_5e-3 长度=0
+     ▼
+U6  Zenodo 已发布 VEA 记录 24942211 活取对账
+     断言 3/3：artifacts checksum e113672c… == 登记值, size 358750, DOI
+```
+
+verdict=**VERIFIED**，链2指纹 `e8a28494fdd6e3a72c1d2188fe7a57ed`
+（`examples/evidence/chain2.receipt.json` 原件在仓）。
+
+## 4c. Agda 双内核的现场核验与诚实性实验（2026-12-26）
+
+- `heng` 仓（实现）已含 **Cauchy 试点单元** `cauchy_const / cauchy_suc`，
+  提交证据记录 agda rc=0、`Agda version 2.9.0`——本机干净克隆重跑 selftest **11/11 PASS**。
+- **诚实性实验**：将 `D:\tools\agda\agda.exe` 改名隐藏后重跑 `add_zero`，
+  状态自动降为 `VERIFIED_FORMAL_LOCAL`，证据字段如实写
+  `agda: {rc: None, status: NOT_VERIFIED, version: absent}`；恢复后回到
+  `VERIFIED_DUAL_KERNEL`。**缺席即声明是活语义，不是文档承诺。**
+- 过程教训（如实记）：本轮曾误判"本机无 Agda"并绕行 winget/scoop 安装，
+  实际 `D:\tools\agda\agda.exe`（Agda 2.9.0）自 12-22 已存在——
+  工具链探测应先查代码内的候选路径，再查包管理器。
+
 ## 5. 已知不完美（不藏）
 
 - record 含 timestamp → 链指纹非纯确定性（见上，v1.1 修）；

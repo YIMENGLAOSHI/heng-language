@@ -1,0 +1,16 @@
+{
+ "ok": true,
+ "doi": "10.5281/zenodo.24942211",
+ "files": [
+  {
+   "filename": "VEA_artifacts_v1.3.zip",
+   "filesize": 358750,
+   "checksum": "md5:e113672c1225dc7512f508edae578834"
+  },
+  {
+   "filename": "VEA_对外技术报告.pdf",
+   "filesize": 325171,
+   "checksum": "md5:366d14b949201a42ad966bee0431ff25"
+  }
+ ]
+}

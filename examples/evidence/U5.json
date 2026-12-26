@@ -1,0 +1,63 @@
+{
+  "unit": "U5",
+  "statement": "VEA 深算全量对账新鲜重跑（清 resume state，非缓存通过）：217/217 assays，官方 Spearman 表 vs 原始 CSV 独立重算 max|Δ|<1e-3、零条超 5e-3",
+  "status": "VERIFIED",
+  "timestamp": "2026-12-26T07:36:55.691528+00:00",
+  "inputs": [
+    {
+      "file": "D:\\Synthesis\\vea\\zero_shot_scores.zip",
+      "sha256": "3fd7cdb5e78f1d43cabfabfeb6578c252b63af23ba2ab44db0094dc3a42de36d"
+    },
+    {
+      "file": "D:\\_vea_data\\DMS_substitutions_Spearman_DMS_level.csv",
+      "sha256": "f432423b87f79ac9778dfac86e3d95be041d246bc618dc0a406b35b0b7466437"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "D:\\Synthesis\\vea\\vea_reconcile_all_results.json",
+      "sha256": "ff5fc4008ba1d2e42b17314fa9b13b8562c1ef9875cbe45ff3f20f512935e10e"
+    }
+  ],
+  "exit_code": 0,
+  "asserts": [
+    {
+      "check": "D:\\Synthesis\\vea\\vea_reconcile_all_results.json:assays_done == 217",
+      "pass": true,
+      "measured": "217"
+    },
+    {
+      "check": "D:\\Synthesis\\vea\\vea_reconcile_all_results.json:pairs == 13888",
+      "pass": true,
+      "measured": "13888"
+    },
+    {
+      "check": "D:\\Synthesis\\vea\\vea_reconcile_all_results.json:max_abs_diff < 0.001",
+      "pass": true,
+      "measured": "0.0005"
+    },
+    {
+      "check": "D:\\Synthesis\\vea\\vea_reconcile_all_results.json:frac_lt_1e-3 == 1.0",
+      "pass": true,
+      "measured": "1.0"
+    },
+    {
+      "check": "D:\\Synthesis\\vea\\vea_reconcile_all_results.json:worst_gt_5e-3 len == 0",
+      "pass": true,
+      "measured": "0"
+    }
+  ],
+  "blocked_by": null,
+  "depends_on": [],
+  "upstream_record_sha256": {},
+  "evidence": {
+    "method": "numerically_reproduced",
+    "source": "independent_code_review",
+    "ceiling": "numerically_reproduced"
+  },
+  "environment": {
+    "python": "3.12.12",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "record_sha256": "c44a256946991090553cd7c559b996f2f2a3f70eabe08cbbc52803d5bd96dc2f"
+}
