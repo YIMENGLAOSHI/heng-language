@@ -4,7 +4,7 @@
     "U5": "VERIFIED",
     "U6": "VERIFIED"
   },
-  "chain_fingerprint": "e8a28494fdd6e3a72c1d2188fe7a57ed0ce28dbd36f04968497b607aa3f9ece5",
+  "chain_fingerprint": "a7ceae3777b358e4a7fbf1576360ebc4fa7dd62e53b70e47b8c36fe27245ab3b",
   "verdict": "VERIFIED",
   "edges_machine_checked": {
     "raw->reconcile": "scores zip sha256 pinned as unit input",

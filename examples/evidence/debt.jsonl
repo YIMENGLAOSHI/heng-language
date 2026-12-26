@@ -1,0 +1,2 @@
+{"unit": "T1", "kind": "soft", "why": "NORMALIZATION-OUTSIDE-SUBSET: 键 'honest 3.91%' 含百分号，跨环境 jpath 语义未冻结", "core_fp": "315f298c6d4667ded460e4015fd21e1eaa04607933e419da0b14fc29f7960b62"}
+{"unit": "T1", "kind": "soft", "why": "NORMALIZATION-OUTSIDE-SUBSET: 键 'honest 3.91%' 含百分号，跨环境 jpath 语义未冻结", "core_fp": "315f298c6d4667ded460e4015fd21e1eaa04607933e419da0b14fc29f7960b62"}

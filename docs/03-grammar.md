@@ -7,7 +7,9 @@
 
 ```ebnf
 unit        = { "unit": id, "statement": text, "depends_on": [id],
-                "verify": verify, "evidence": evidence }
+                "verify": verify, "evidence": evidence,
+                "conflicts": [conflict]? }          (* v1.1 *)
+conflict    = { "kind": "hard" | "soft", "why": text }
 verify      = { "command": [argv], "expect_exit": int | [int],
                 "inputs": [input], "outputs": [path], "assert": [assert],
                 "timeout": int? }
@@ -32,8 +34,9 @@ evidence    = { "method": mcoord, "source": scoord, "ceiling": mcoord }
 | 依赖门 | 任一依赖非 VERIFIED → 本单元 UNKNOWN，**不运行** |
 | 输入锚 | 声明 sha256 的输入先验哈希，不符 → REFUTED（不执行命令） |
 | 断言报告 | 每条断言必须打印**实测值**；空集/缺失字段不得静默通过 |
-| 记录指纹 | record_sha256 = sha256(canon(record − 自身))；下游内嵌 upstream_record_sha256 |
-| 链折叠 | 链指纹 = 拓扑序 record_sha256 串联再哈希 |
+| 记录指纹 | **v1.1 拆分**：`core_fp` = 确定性核（unit/statement/status/inputs/outputs/asserts/upstream_core_fp/conflicts/evidence）的 sha256；`record_sha256` = 全记录（含 timestamp/environment）。链折叠一律用 core_fp |
+| 链折叠 | 链指纹 = 拓扑序 core_fp 串联再哈希；跨环境逐字复现（实测两次 `d71562ec…` 一致） |
+| 冲突单分级 | `conflicts[].kind == "hard"` → 一票否决 REFUTED；`"soft"` → VERIFIED-with-debt，逐条追加 `debt.jsonl`（含 core_fp 绑定）。分级实现首版曾现"记录降级、返回旧值"缺陷，已由 T2 回归用例锁死（run_unit 返回值一律以落盘记录为准） |
 
 ## 3. 断言 DSL 的设计取舍
 

@@ -46,6 +46,12 @@ def eval_assert(a, base):
     if "equals" in a:
         ok = v == a["equals"]
         return (f"{a['file']}:{a.get('json_at','')} == {a['equals']}", ok, v)
+    if "lt" in a:
+        ok = isinstance(v, (int, float)) and v < a["lt"]
+        return (f"{a['file']}:{a.get('json_at','')} < {a['lt']}", ok, v)
+    if "length_equals" in a:
+        n = len(v) if isinstance(v, (list, dict, str)) else -1
+        return (f"{a['file']}:{a.get('json_at','')} len == {a['length_equals']}", n == a["length_equals"], n)
     if "sum_equals" in a:
         s = sum(v.values()) if isinstance(v, dict) else sum(v)
         return (f"{a['file']}:{a.get('json_at','')} sum == {a['sum_equals']}",
@@ -117,7 +123,8 @@ def run_unit(path):
         all_ok &= bool(ok)
 
     status = "VERIFIED" if all_ok else "REFUTED"
-    write_record(uid, u, status, inputs, outputs, code, results, None, None)
+    rec = write_record(uid, u, status, inputs, outputs, code, results, None, None)
+    status = rec["status"]  # 以落盘记录为准：hard 冲突在写盘时降级，返回值必须同步
     print(f"  status: {status}")
     return status
 
@@ -127,19 +134,35 @@ def write_record(uid, u, status, inputs, outputs, code, asserts, blocked_by, env
         rec = EV / f"{dep}.json"
         if rec.exists():
             prev = json.loads(rec.read_text(encoding="utf-8"))
-            up[dep] = prev["record_sha256"]
+            up[dep] = prev.get("core_fp") or prev["record_sha256"]
+    # v1.1 冲突单分级：hard 冲突一票否决；soft 冲突通过但入债务账本
+    conflicts = u.get("conflicts", [])
+    hard = [c for c in conflicts if c.get("kind") == "hard"]
+    soft = [c for c in conflicts if c.get("kind") == "soft"]
+    if hard and status == "VERIFIED":
+        status = "REFUTED"
     rec = {
         "unit": uid, "statement": u["statement"], "status": status,
-        "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "inputs": inputs, "outputs": outputs, "exit_code": code,
         "asserts": asserts, "blocked_by": blocked_by,
-        "depends_on": u.get("depends_on", []), "upstream_record_sha256": up,
+        "depends_on": u.get("depends_on", []), "upstream_core_fp": up,
+        "conflicts": conflicts,
         "evidence": u.get("evidence", {}),
-        "environment": {"python": platform.python_version(), "platform": platform.platform()},
     }
-    body = canon(rec)
+    # env-free 确定性核指纹：不含 timestamp/environment/record_sha256
+    rec["core_fp"] = hashlib.sha256(canon(rec).encode("utf-8")).hexdigest()
+    rec["schema_version"] = "heng-evidence/v1.1"
+    rec["timestamp"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    rec["environment"] = {"python": platform.python_version(), "platform": platform.platform()}
+    body = canon({k: v for k, v in rec.items() if k != "record_sha256"})
     rec["record_sha256"] = hashlib.sha256(body.encode("utf-8")).hexdigest()
     (EV / f"{uid}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
+    if soft and status == "VERIFIED":
+        with open(ROOT / "debt.jsonl", "a", encoding="utf-8") as d:
+            for c in soft:
+                d.write(json.dumps({"unit": uid, "kind": "soft", "why": c.get("why", ""),
+                                    "core_fp": rec["core_fp"]}, ensure_ascii=False) + "\n")
+        print(f"  NOTE: {len(soft)} soft conflict(s) → debt.jsonl (VERIFIED-with-debt)")
     return rec
 
 def main():

@@ -1,0 +1,31 @@
+{
+  "unit": "T2",
+  "statement": "硬冲突单演示：断言全过但声明 TYPE-MISMATCH 级硬冲突 → 一票否决 REFUTED",
+  "status": "REFUTED",
+  "inputs": [],
+  "outputs": [],
+  "exit_code": 0,
+  "asserts": [],
+  "blocked_by": null,
+  "depends_on": [],
+  "upstream_core_fp": {},
+  "conflicts": [
+    {
+      "kind": "hard",
+      "why": "TYPE-MISMATCH: 上游 schema 不符"
+    }
+  ],
+  "evidence": {
+    "method": "executed",
+    "source": "this_machine",
+    "ceiling": "machine_checked"
+  },
+  "core_fp": "994b90d42afbe1a5e9c4f5769a919c6ae593afc6c46d416b54e04c7df43c2b94",
+  "schema_version": "heng-evidence/v1.1",
+  "timestamp": "2026-12-26T07:51:09.931247+00:00",
+  "environment": {
+    "python": "3.12.12",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "record_sha256": "22479668a59b7cc0405034e787c188145fc875d1f92f56f6882751d5fff59e65"
+}

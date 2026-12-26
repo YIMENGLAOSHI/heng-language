@@ -1,0 +1,31 @@
+{
+  "unit": "T1",
+  "statement": "软冲突单演示：断言全过但声明 NORMALIZATION-OUTSIDE-SUBSET 级软冲突 → VERIFIED-with-debt（进债务不进否决）",
+  "status": "VERIFIED",
+  "inputs": [],
+  "outputs": [],
+  "exit_code": 0,
+  "asserts": [],
+  "blocked_by": null,
+  "depends_on": [],
+  "upstream_core_fp": {},
+  "conflicts": [
+    {
+      "kind": "soft",
+      "why": "NORMALIZATION-OUTSIDE-SUBSET: 键 'honest 3.91%' 含百分号，跨环境 jpath 语义未冻结"
+    }
+  ],
+  "evidence": {
+    "method": "executed",
+    "source": "this_machine",
+    "ceiling": "machine_checked"
+  },
+  "core_fp": "315f298c6d4667ded460e4015fd21e1eaa04607933e419da0b14fc29f7960b62",
+  "schema_version": "heng-evidence/v1.1",
+  "timestamp": "2026-12-26T07:51:09.369429+00:00",
+  "environment": {
+    "python": "3.12.12",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "record_sha256": "1f8e7492fb7d7ee8bd737cb4de624ee2961def83c2b67bc6389506830e25fcdc"
+}

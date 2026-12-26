@@ -2,7 +2,6 @@
   "unit": "U6",
   "statement": "Zenodo 已发布 VEA 记录 24942211 活取对账：artifacts zip checksum/size == 发布时登记值（发布产物未漂移）",
   "status": "VERIFIED",
-  "timestamp": "2026-12-26T07:36:57.451125+00:00",
   "inputs": [],
   "outputs": [
     {
@@ -32,17 +31,21 @@
   "depends_on": [
     "U5"
   ],
-  "upstream_record_sha256": {
-    "U5": "c44a256946991090553cd7c559b996f2f2a3f70eabe08cbbc52803d5bd96dc2f"
+  "upstream_core_fp": {
+    "U5": "c37619545d812ffad02e17c57da05b7346c906a3ae58f3d176793134ddef4e6b"
   },
+  "conflicts": [],
   "evidence": {
     "method": "external_anchor_check",
     "source": "zenodo_api",
     "ceiling": "machine_checked"
   },
+  "core_fp": "06d7252ab300b37e4bef0289c21bd3d7783840c3fa5a971fff7710c5b39b54c7",
+  "schema_version": "heng-evidence/v1.1",
+  "timestamp": "2026-12-26T07:50:13.935971+00:00",
   "environment": {
     "python": "3.12.12",
     "platform": "Windows-11-10.0.26300-SP0"
   },
-  "record_sha256": "7ffb4e01fe88b9c1707e6c0866ab29723f31aca91c4f7c6bb464bd1dca8d2178"
+  "record_sha256": "8d31cbf632d3239de03e4101bac106405e88d0ca30331044dca175344286bdef"
 }

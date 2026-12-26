@@ -10,7 +10,7 @@ statuses = {u: (r["status"] if r else "MISSING-RECORD") for u, r in recs.items()
 h = hashlib.sha256()
 for u in ("U5", "U6"):
     if recs.get(u):
-        h.update(recs[u]["record_sha256"].encode())
+        h.update((recs[u].get("core_fp") or recs[u]["record_sha256"]).encode())
 all_ok = all(s == "VERIFIED" for s in statuses.values())
 any_dm = any(s == "DATA-MISSING" for s in statuses.values())
 report = {

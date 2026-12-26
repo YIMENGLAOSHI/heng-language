@@ -15,7 +15,7 @@ print("chain members:", statuses)
 h = hashlib.sha256()
 for u in ["U1", "U2", "U3"]:
     if recs.get(u):
-        h.update(recs[u]["record_sha256"].encode())
+        h.update((recs[u].get("core_fp") or recs[u]["record_sha256"]).encode())
 chain_fp = h.hexdigest()
 
 all_verified = all(s == "VERIFIED" for s in statuses.values())

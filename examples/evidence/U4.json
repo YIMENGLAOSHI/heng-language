@@ -2,12 +2,11 @@
   "unit": "U4",
   "statement": "链合报：U1-U3 证据记录折叠为链指纹；verdict 必须等于真实单元状态（DATA-MISSING 不许渲染为通过）",
   "status": "VERIFIED",
-  "timestamp": "2026-12-26T07:25:03.860174+00:00",
   "inputs": [],
   "outputs": [
     {
       "file": "evidence/chain.receipt.json",
-      "sha256": "86df4bb6173c3f8ae92ba7061186a4a8c803eae40758117e343998c705bc12c0"
+      "sha256": "577554e5bcb0c62a1066b115d69ee98d1a51b98977465f505653110068e3e377"
     }
   ],
   "exit_code": 0,
@@ -20,20 +19,24 @@
     {
       "check": "evidence/chain.receipt.json contains ''",
       "pass": true,
-      "measured": "3da613d28fc227533f635507351d48c8fa142051a17c70a3b03a0dc2a5a88859"
+      "measured": "ca860181126ae325544a9cda43bace466086d74ceed84ee34e3250590c562be6"
     }
   ],
   "blocked_by": null,
   "depends_on": [],
-  "upstream_record_sha256": {},
+  "upstream_core_fp": {},
+  "conflicts": [],
   "evidence": {
     "method": "chain_fold",
     "source": "this_machine",
     "ceiling": "machine_checked"
   },
+  "core_fp": "ff182f4e25e7b3caa92ca43a1f02894f9426de422f9a2145477a7723cfaafadc",
+  "schema_version": "heng-evidence/v1.1",
+  "timestamp": "2026-12-26T07:47:46.397449+00:00",
   "environment": {
     "python": "3.12.12",
     "platform": "Windows-11-10.0.26300-SP0"
   },
-  "record_sha256": "0b283a46228bc9c093b428c0cbfbae250fe4cf916cdea041bfa7b412a38ce83a"
+  "record_sha256": "c40ce866fd497a74a091ed2c9e26af30b6d550584fc976fd974898c6f9a6d2b0"
 }

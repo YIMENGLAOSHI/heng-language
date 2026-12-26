@@ -2,7 +2,6 @@
   "unit": "U3",
   "statement": "Zenodo 已发布记录 25646318 的 bundle 校验和 == 本地打包件（发布产物未漂移）；Zenodo 不可达则如实 DATA-MISSING",
   "status": "VERIFIED",
-  "timestamp": "2026-12-26T07:25:03.789299+00:00",
   "inputs": [
     {
       "file": "../_zenodo_bundle.zip",
@@ -42,17 +41,21 @@
   "depends_on": [
     "U2"
   ],
-  "upstream_record_sha256": {
-    "U2": "ecd71aae6f77ddc81484058778e229e3ef554aa446e588ddd11ed5ffd995093a"
+  "upstream_core_fp": {
+    "U2": "aa51a59dca868199506229289b526e4f487bfd40b0970b218294a1d522b385b3"
   },
+  "conflicts": [],
   "evidence": {
     "method": "external_anchor_check",
     "source": "zenodo_api",
     "ceiling": "machine_checked"
   },
+  "core_fp": "6c3fb0ea5c6bded5aae7da44d11fc6578fbd18f8bda0ae53702bc6f9f3abd707",
+  "schema_version": "heng-evidence/v1.1",
+  "timestamp": "2026-12-26T07:47:46.320229+00:00",
   "environment": {
     "python": "3.12.12",
     "platform": "Windows-11-10.0.26300-SP0"
   },
-  "record_sha256": "3a1139e023ee0e3a5b913f73e758aef367364ad9508270ce47462d88b2016eac"
+  "record_sha256": "d566997121b6e0d8ba7089bf9da6ad163a9246ccabcc77fb735e835881a71b0b"
 }

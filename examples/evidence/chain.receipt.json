@@ -5,7 +5,7 @@
     "U2": "VERIFIED",
     "U3": "VERIFIED"
   },
-  "chain_fingerprint": "3da613d28fc227533f635507351d48c8fa142051a17c70a3b03a0dc2a5a88859",
+  "chain_fingerprint": "d71562ec476d532e4df5a3dbe8ac72db29e9d33482e22267a4dba3b8727f2067",
   "verdict": "VERIFIED",
   "edges_machine_checked": {
     "U1->U2": "upstream_is_input hash equality",

@@ -2,7 +2,6 @@
   "unit": "U5",
   "statement": "VEA 深算全量对账新鲜重跑（清 resume state，非缓存通过）：217/217 assays，官方 Spearman 表 vs 原始 CSV 独立重算 max|Δ|<1e-3、零条超 5e-3",
   "status": "VERIFIED",
-  "timestamp": "2026-12-26T07:36:55.691528+00:00",
   "inputs": [
     {
       "file": "D:\\Synthesis\\vea\\zero_shot_scores.zip",
@@ -49,15 +48,19 @@
   ],
   "blocked_by": null,
   "depends_on": [],
-  "upstream_record_sha256": {},
+  "upstream_core_fp": {},
+  "conflicts": [],
   "evidence": {
     "method": "numerically_reproduced",
     "source": "independent_code_review",
     "ceiling": "numerically_reproduced"
   },
+  "core_fp": "c37619545d812ffad02e17c57da05b7346c906a3ae58f3d176793134ddef4e6b",
+  "schema_version": "heng-evidence/v1.1",
+  "timestamp": "2026-12-26T07:49:31.371211+00:00",
   "environment": {
     "python": "3.12.12",
     "platform": "Windows-11-10.0.26300-SP0"
   },
-  "record_sha256": "c44a256946991090553cd7c559b996f2f2a3f70eabe08cbbc52803d5bd96dc2f"
+  "record_sha256": "e2b9601e56e36fcf179181c9102a3a7b288362574a84afb6110359a5fbb98b07"
 }

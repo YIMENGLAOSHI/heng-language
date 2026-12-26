@@ -2,7 +2,6 @@
   "unit": "U2",
   "statement": "figpipe 从 U1 数据层生成 TOE 四图可复现包；receipt 实测值与 U1 输出逐字一致（跨单元哈希边）",
   "status": "VERIFIED",
-  "timestamp": "2026-12-26T07:25:01.851349+00:00",
   "inputs": [
     {
       "file": "state/spec.json",
@@ -16,23 +15,23 @@
   "outputs": [
     {
       "file": "state/figout/fig1_registry_anatomy.receipt.json",
-      "sha256": "01e04b24a0a3f3a90e570b8f7c1401bdbe7613cc83962645ee6af7bb2cc06540"
+      "sha256": "e3aa1fc3f3f27e78fe7a885329b85c5bf1e3e8cc022f428de999ed7c92d0d4c0"
     },
     {
       "file": "state/figout/fig1b_reduction_methods.receipt.json",
-      "sha256": "091c511dc8e160c669b3a2cfd8574d8a6f58069debf35fa4b73e230432b689a6"
+      "sha256": "59db1f2cbdd4a16e2403500fcbdc1767758f1966f746e89439e7d85cbfa85ba8"
     },
     {
       "file": "state/figout/fig2_reduction_trajectory.receipt.json",
-      "sha256": "1e7dbd91abce81ab06fca37e0aabdd8dcdde8eaaf0e76efc8a7af82938e3121f"
+      "sha256": "853e1ba9a80abd0ae9b50dcd9872288c223d91fd845f5f77c2f727f42eb731d3"
     },
     {
       "file": "state/figout/fig3_five_class_taxonomy.receipt.json",
-      "sha256": "b1a56c4b179969eeb84233a13896341cb7b32a085d005d16cae8ca892fc3bcd2"
+      "sha256": "a7bd8481286ba916dd1403bd51391cae76039d8b6bb367bfe83c3bb924ce3aba"
     },
     {
       "file": "state/figout/fig4_proof_rate_calibers.receipt.json",
-      "sha256": "82aa9f3e30b453806bb21802bf6ec239317560e54b57d3c6ff619865b6fdc36f"
+      "sha256": "c30347680d31c3f3e7841c742373af03446f3a6cb3a6b40e4b1bdfda318c4f60"
     },
     {
       "file": "state/figout/index.json",
@@ -91,17 +90,21 @@
   "depends_on": [
     "U1"
   ],
-  "upstream_record_sha256": {
-    "U1": "53d681cf9fa3416713126c238db17b34090dd0ab9cb87b1570fa20ad24211b8f"
+  "upstream_core_fp": {
+    "U1": "2a17e947dd14690356925d6e5e956bed7140e913d6025c94cfe1a5e46a2dbb1b"
   },
+  "conflicts": [],
   "evidence": {
     "method": "deterministic_rebuild",
     "source": "this_machine",
     "ceiling": "machine_checked"
   },
+  "core_fp": "aa51a59dca868199506229289b526e4f487bfd40b0970b218294a1d522b385b3",
+  "schema_version": "heng-evidence/v1.1",
+  "timestamp": "2026-12-26T07:47:43.235205+00:00",
   "environment": {
     "python": "3.12.12",
     "platform": "Windows-11-10.0.26300-SP0"
   },
-  "record_sha256": "ecd71aae6f77ddc81484058778e229e3ef554aa446e588ddd11ed5ffd995093a"
+  "record_sha256": "00dbbbe5c8a6d68a654d721dbf99cfb7291ed7c30a68cf0e254b5114e018d0af"
 }

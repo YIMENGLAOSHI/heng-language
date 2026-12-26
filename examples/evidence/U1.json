@@ -2,7 +2,6 @@
   "unit": "U1",
   "statement": "TOE-SYLVA framework/axiom_registry.json 提取四分类账：448 = 250/142/42/14，可约 198；演化链与口径表同源提取",
   "status": "VERIFIED",
-  "timestamp": "2026-12-26T07:24:58.736478+00:00",
   "inputs": [
     {
       "file": "C:\\Users\\qiaoh\\WorkBuddy\\Claw\\repos\\_tmp_toe\\framework\\axiom_registry.json",
@@ -74,15 +73,19 @@
   ],
   "blocked_by": null,
   "depends_on": [],
-  "upstream_record_sha256": {},
+  "upstream_core_fp": {},
+  "conflicts": [],
   "evidence": {
     "method": "local_recompute",
     "source": "this_machine",
     "ceiling": "machine_checked"
   },
+  "core_fp": "2a17e947dd14690356925d6e5e956bed7140e913d6025c94cfe1a5e46a2dbb1b",
+  "schema_version": "heng-evidence/v1.1",
+  "timestamp": "2026-12-26T07:47:40.165036+00:00",
   "environment": {
     "python": "3.12.12",
     "platform": "Windows-11-10.0.26300-SP0"
   },
-  "record_sha256": "53d681cf9fa3416713126c238db17b34090dd0ab9cb87b1570fa20ad24211b8f"
+  "record_sha256": "13741baf40079a0b0a54c0d4f125ae93a9920ffd4cb5f1d6fd2f25111abd40a9"
 }
